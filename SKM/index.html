@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shan Koe Mee - Myanmar Card Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header>
+            <h1>🎴 Shan Koe Mee 🎴</h1>
+            <div class="game-info">
+                <div class="pot">Pot: $<span id="pot">0</span></div>
+                <div class="round">Round: <span id="round">1</span></div>
+                <button id="mainMenuBtn" class="btn btn-menu hidden">🏠 Main Menu</button>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <!-- Dealer Section -->
+            <div class="dealer-section">
+                <h2>Dealer</h2>
+                <div class="dealer-info">
+                    <div class="dealer-chips">Chips: $<span id="dealerChips">10000</span></div>
+                </div>
+                <div id="dealerCards" class="card-area"></div>
+                <div id="dealerResult" class="result-display"></div>
+            </div>
+
+            <!-- Players Section -->
+            <div class="players-section">
+                <div id="playersContainer" class="players-grid"></div>
+            </div>
+        </div>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div id="setupPhase" class="phase-panel">
+                <h3>Game Setup</h3>
+                <div class="setup-controls">
+                    <label>Number of Players (1-8):
+                        <input type="number" id="numPlayers" min="1" max="8" value="3">
+                    </label>
+                    <button id="setupPlayersBtn" class="btn btn-success">Setup Players</button>
+                    
+                    <div id="playerNamesSection" class="player-names-section hidden">
+                        <h4>Enter Player Names:</h4>
+                        <div id="playerNamesInputs" class="player-names-inputs"></div>
+                        <button id="startGameBtn" class="btn btn-primary">Start Game</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bettingPhase" class="phase-panel hidden">
+                <h3>Place Your Bets</h3>
+                <div class="betting-controls">
+                    <label>Bet Amount: $
+                        <input type="number" id="betAmount" min="10" max="1000" value="100" step="10">
+                    </label>
+                    <button id="placeBetBtn" class="btn btn-success">Place Bet</button>
+                    <div id="bettingStatus" class="status-text"></div>
+                </div>
+            </div>
+
+            <div id="drawPhase" class="phase-panel hidden">
+                <h3>Draw Card Phase</h3>
+                <div class="draw-controls">
+                    <div id="drawInfo" class="info-text"></div>
+                    <button id="drawCardBtn" class="btn btn-warning">Draw Card</button>
+                    <button id="standBtn" class="btn btn-info">Stand</button>
+                </div>
+            </div>
+
+            <div id="resultsPhase" class="phase-panel hidden">
+                <h3>Round Results</h3>
+                <div id="resultsDisplay" class="results-display"></div>
+                <div class="button-group">
+                    <button id="nextRoundBtn" class="btn btn-primary">Next Round</button>
+                    <button id="mainMenuFromResultsBtn" class="btn btn-menu">🏠 Main Menu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Log -->
+        <div class="game-log">
+            <h3>Game Log</h3>
+            <div id="logContent" class="log-content"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
